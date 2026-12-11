@@ -2,6 +2,12 @@
 # ============================================================================
 #  CrossDesk - Android build script (branch: android, baseline v1.7.9-1)
 #
+#  !!! UNVERIFIED DRAFT !!!
+#  This script has NOT been tested on real hardware yet. It is written
+#  from the official CI (build-android.yml) but may need fixes.
+#  Please validate on your build machine, then commit any fixes back
+#  to the android branch. Until then, treat it as a starting point.
+#
 #  Mirrors the official CI (build-android.yml):
 #    - Android SDK: platform-tools, platforms;android-36.1,
 #      build-tools;36.0.0, ndk;28.2.13676358
