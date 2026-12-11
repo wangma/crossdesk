@@ -2,6 +2,14 @@ set_project("crossdesk")
 set_xmakever("3.1.1")
 set_license("GPL-3.0-only")
 
+-- On Windows, force CMake-based packages (openfec, libopus, libsrtp, ...) to use
+-- the Visual Studio (MSBuild) generator instead of Ninja. The Ninja generator
+-- triggers "loading 'CMakeFiles\rules.ninja'" failures during CMake's compiler
+-- ABI try_compile in this environment, which breaks package installation.
+if is_plat("windows") then
+    set_policy("package.cmake_generator.ninja", false)
+end
+
 local source_dir = os.getenv("CROSSDESK_SOURCE_DIR") or os.scriptdir()
 local desktop_platform = is_plat("windows", "macosx", "linux") or
     (not is_plat("iphoneos", "android", "harmony") and is_host("windows", "macosx", "linux"))
