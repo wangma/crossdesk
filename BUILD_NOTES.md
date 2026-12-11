@@ -63,6 +63,10 @@ build_win.bat clean    :: 清理后重编
 
 ## Ubuntu / Linux（分支 `linux-arm64`）
 
+> ⚠️ **未验证初稿**：`build_linux.sh` 尚未在真实 Linux/arm64 硬件上实测，
+> 依据官方 CI 编写，可能需要修正。请在 OrangePi 5 Plus 上验证，编通后把
+> 修正提交回 `linux-arm64` 分支。
+
 **环境准备（一次）**
 ```bash
 # xmake >= 3.1.1
@@ -96,6 +100,9 @@ USE_CUDA=false ./build_linux.sh   # 无 CUDA 机器
 ---
 
 ## Android（分支 `android`）
+
+> ⚠️ **未验证初稿**：`build_android.sh` 尚未在真实环境实测，依据官方 CI
+> 编写，可能需要修正。请在编译机上验证，编通后把修正提交回 `android` 分支。
 
 **环境**
 - Android SDK：`platform-tools`、`platforms;android-36.1`、`build-tools;36.0.0`、`ndk;28.2.13676358`

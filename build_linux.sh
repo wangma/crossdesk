@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # ============================================================================
-#  CrossDesk - Linux build script (wm-custom baseline v1.7.9-1)
+#  CrossDesk - Linux build script (baseline v1.7.9-1)
+#
+#  !!! UNVERIFIED DRAFT !!!
+#  This script has NOT been tested on real Linux/arm64 hardware yet.
+#  It is written from the official CI (build.yml) but may need fixes.
+#  Please validate on your OrangePi 5 Plus, then commit any fixes back
+#  to the linux-arm64 branch. Until then, treat it as a starting point.
 #
 #  Mirrors the official CI (build.yml build-linux job):
 #    xmake f --CROSSDESK_VERSION=... --USE_CUDA=true --USE_WAYLAND=true \
