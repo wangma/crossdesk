@@ -25,7 +25,7 @@ baseline-v1.7.10      ← 上游 tag v1.7.10 原样 + .gitmodules 指向 fork + 
 | 基线版本 | **v1.7.10**（tag commit `78ce34a`） |
 | 基线分支 | `baseline-v1.7.10` @ `564ff86` |
 | 基线差异 | `.gitmodules` 指向 `wangma/minirtc`；`.gitignore` 忽略 `*.apk/*.aab/*.deb/*.rpm`、`/dist/` |
-| 子模块 pin | `4988cf6`（`wangma/minirtc` 分支 `wm-build-v1.7.10`） |
+| 子模块 pin | `2ded888`（`wangma/minirtc` 分支 `wm-build-v1.7.10`；含 `4988cf6` 的 glib 修复） |
 
 ---
 
@@ -48,7 +48,7 @@ baseline-v1.7.10      ← 上游 tag v1.7.10 原样 + .gitmodules 指向 fork + 
 | `4988cf6` | `thirdparty/glib/xmake.lua`：android/harmony 下加 `-Dlibelf=disabled` | Android sysroot 没有 libelf；否则 meson 会拾取宿主 libelf，编译 `gresource-tool.c` 失败 |
 | `2ded888` | `thirdparty/{libopus,libyuv,openfec}/xmake.lua` | Windows 本地构建适配（不影响 Android） |
 
-**Android 产物对应 `4988cf6`**（`2ded888` 只影响 Windows 路径）。
+**子模块实际 pin 是 `2ded888`**（`4988cf6` + Windows 适配）。`2ded888` 的三处改动只影响 Windows 主机的 thirdparty 构建（CMake `try_compile` 探测、libyuv 头文件安装兜底、去掉链接型 `on_test`），Android 交叉编译行为与 `4988cf6` 相同。
 
 ---
 
@@ -207,7 +207,7 @@ debug APK 使用调试签名，可直接 `adb install`。
 |---|---|
 | `Exec format error` / aapt2 崩溃（aarch64 主机） | 先跑 `./scripts/setup_box64_android.sh` |
 | Gradle 仍用 x86_64 aapt2 | 检查 `~/.gradle/gradle.properties` 是否有 `android.aapt2FromMavenOverride` |
-| glib 报 `libelf` 相关错误 | 子模块必须 pin 到 `4988cf6`（`git submodule update --init --recursive`） |
+| glib 报 `libelf` 相关错误 | 子模块 pin 必须 ≥ `4988cf6`（`git submodule update --init --recursive`） |
 | `Install Android NDK 28.2.13676358 using SDK Manager` | NDK 版本不符，按第 4 节安装 |
 | 版本号不对 | `./build_android.sh` 会传 `-PcrossdeskVersionName/-Code`；不要直接跑 `./gradlew` |
 | 构建极慢（aarch64 + box64） | 正常，native 约 18 分钟；建议换 x86_64 机器 |
