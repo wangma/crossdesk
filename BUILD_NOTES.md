@@ -33,7 +33,7 @@ baseline-v1.7.10      ← 上游 tag v1.7.10 原样 + .gitmodules 指向 fork + 
 | 基线分支 | `baseline-v1.7.10` |
 | 基线 commit | `564ff86`（`78ce34a` + `.gitmodules` 指向 fork + `.gitignore`） |
 | 子模块 | `deps/submodules/minirtc` → `wangma/minirtc` |
-| 子模块 pin | `4988cf6`（`wm-build-v1.7.10`：`19446f0` + glib 修复 + Windows 适配） |
+| 子模块 pin | `2ded888`（`wm-build-v1.7.10`：`19446f0` + glib 修复 + Windows 适配） |
 
 > 基线分支**不直接编译**，只承载官方代码；平台适配都在平台分支上。
 
@@ -58,7 +58,7 @@ baseline-v1.7.10      ← 上游 tag v1.7.10 原样 + .gitmodules 指向 fork + 
 | `4988cf6` | `thirdparty/glib/xmake.lua`：android/harmony 下加 `-Dlibelf=disabled` | Android sysroot 没有 libelf，否则 meson 会拾取宿主 libelf 后编译 `gresource-tool.c` 失败 |
 | `2ded888` | `thirdparty/{libopus,libyuv,openfec}/xmake.lua` | Windows 本地构建适配（LNK1000 / cmake 链接探测） |
 
-`2ded888` 只影响 Windows 路径；Linux/Android 产物对应 `4988cf6`。
+子模块 pin 是 `2ded888`（`4988cf6` + Windows 适配）。三处 Windows 改动只影响 Windows 主机的 thirdparty 构建（CMake `try_compile` 探测、libyuv 头文件安装兜底、去掉链接型 `on_test`），Linux/Android 编译行为与 `4988cf6` 相同。
 
 ---
 
@@ -175,7 +175,7 @@ git checkout android-v1.8.0     && git rebase baseline-v1.8.0
 | `libslint_cpp.so not found`（宿主 ldd） | 正常，库在 deb 的 `/usr/lib/crossdesk`，用启动器运行 |
 | `gcc-10 not found` | 本发布线不需要 gcc-10，脚本默认用系统 GCC |
 | Android 构建报 aapt2 崩溃 / `Exec format error`（aarch64 主机） | 需要 box64 包装 aapt2，见第 5 节 |
-| Android 报 glib `libelf` 相关错误 | 子模块必须 pin 到 `4988cf6`（含 `-Dlibelf=disabled`） |
+| Android 报 glib `libelf` 相关错误 | 子模块 pin 必须 ≥ `4988cf6`（含 `-Dlibelf=disabled`） |
 | `xmake: command not found` | 安装 xmake ≥ 3.1.1（脚本会检查） |
 
 ---

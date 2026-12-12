@@ -35,7 +35,7 @@
 | 基线分支 | `baseline-v1.7.10` @ `564ff86` |
 | 基线差异 | 仅 `.gitmodules`（指向 fork）+ `.gitignore`（忽略产物） |
 | minirtc 分支 | `wangma/minirtc` @ `wm-build-v1.7.10`（tip `2ded888`） |
-| minirtc pin | `4988cf6`（`19446f0` + glib `-Dlibelf=disabled`） |
+| minirtc pin | `2ded888`（`4988cf6` 的 glib `-Dlibelf=disabled` + Windows 适配） |
 | Linux release | [`crossdesk-linux-arm64-20261212`](https://github.com/wangma/crossdesk/releases/tag/crossdesk-linux-arm64-20261212) |
 | Android release | [`crossdesk-android-arm64-20261212`](https://github.com/wangma/crossdesk/releases/tag/crossdesk-android-arm64-20261212) |
 
