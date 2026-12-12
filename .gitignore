@@ -16,3 +16,10 @@ xcuserdata/
 
 # CLI npm dependencies
 node_modules/
+
+# Release artifacts: published as GitHub release assets, never committed
+*.apk
+*.aab
+*.deb
+*.rpm
+/dist/
