@@ -1,6 +1,6 @@
 @echo off
 rem ============================================================================
-rem  CrossDesk - Windows x64 build script (branch: win-amd64, baseline v1.7.9-1)
+rem  CrossDesk - Windows x64 build script (branch: win-amd64-v1.7.10, baseline v1.7.10)
 rem
 rem  Usage:
 rem    build_win.bat            Configure + build (release)
@@ -26,7 +26,7 @@ rem   TOOLS_DIR: folder containing cmake329\ and ninja\ (optional)
 rem   PKG_CACHE: xmake package cache dir (optional)
 set "TOOLS_DIR=f:\MyGithub\_tools"
 set "PKG_CACHE=f:\MyGithub\_pkgcache"
-set "CROSSDESK_VERSION=1.7.9"
+set "CROSSDESK_VERSION=1.7.10"
 
 rem --- Visual Studio 2022 x64 environment -----------------------------------
 set "VS_VCVARS=C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat"
